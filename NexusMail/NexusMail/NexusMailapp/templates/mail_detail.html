@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card">
+
+    <h2>{{ mail.objet|default:"(sans objet)" }}</h2>
+
+    <div class="meta-mail">
+        <div><strong>Date :</strong> {{ mail.date }}</div>
+    </div>
+
+    <div class="info-block">
+        <strong>Expéditeur → Destinataires</strong>
+        <ul>
+            {% for e in echanges %}
+                <li>{{ e.envoyeur.email }} → {{ e.recepteur.email }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="info-block">
+        <strong>CC / BCC</strong>
+        <ul>
+            {% for c in copies %}
+                <li>
+                    {% if c.cc %}CC: {{ c.cc.email }}{% endif %}
+                    {% if c.bcc %} | BCC: {{ c.bcc.email }}{% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="contenu-box">
+        {{ mail.contenu }}
+    </div>
+
+</div>
+
+<a href="{% url 'recherche' %}">⬅ Retour</a>
+
+{% endblock %}

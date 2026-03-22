@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Moteur de recherche</h1>
+
+<form method="get" class="search-bar">
+
+    <input type="text" name="q" placeholder="Mots-clés">
+
+    <input type="text" name="expediteur" placeholder="Expéditeur">
+
+    <input type="date" name="date_debut">
+    <input type="date" name="date_fin">
+
+    <button type="submit">Rechercher</button>
+
+</form>
+
+<hr>
+
+<h2>Résultats</h2>
+
+<div class="container">
+
+{% for mail in mails %}
+    <div class="thread-item">
+        <a href="{% url 'mail_detail' mail.id %}">
+            <strong>{{ mail.objet|default:"(sans objet)" }}</strong>
+        </a>
+        <div style="color: gray; font-size: 13px;">
+            {{ mail.date }}
+        </div>
+    </div>
+{% endfor %}
+
+</div>
+
+{% endblock %}

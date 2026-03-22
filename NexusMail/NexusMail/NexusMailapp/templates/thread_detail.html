@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load custom_filters %}
+
+{% block content %}
+
+<h1>Conversation</h1>
+
+<div class="chat-container">
+
+{% for m in messages %}
+
+<div class="chat-message">
+
+    <div class="chat-left">
+        {% with e_list=echanges|get_item:m.id %}
+            {% if e_list %}
+                <div class="from">{{ e_list.0.envoyeur.email }}</div>
+
+                <div class="to">
+                    {% for e in e_list %}
+                        {{ e.recepteur.email }}{% if not forloop.last %}, {% endif %}
+                    {% endfor %}
+                </div>
+            {% else %}
+                inconnu
+            {% endif %}
+        {% endwith %}
+
+        <div class="date">{{ m.date }}</div>
+    </div>
+
+    <div class="chat-right">
+        <div class="objet">{{ m.objet|default:"(sans objet)" }}</div>
+
+        <div class="contenu">
+            {{ m.contenu }}
+        </div>
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<a href="{% url 'threads' %}">⬅ Retour</a>
+
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Conversations</h1>
+
+<div class="container">
+
+{% for t in threads %}
+    <div class="thread-item">
+        <a href="{% url 'thread_detail' t.id %}">
+            <strong>{{ t.objet|default:"(sans objet)" }}</strong>
+        </a>
+        <div style="color: gray; font-size: 13px;">
+            {{ t.date }}
+        </div>
+    </div>
+{% endfor %}
+
+</div>
+
+{% endblock %}
